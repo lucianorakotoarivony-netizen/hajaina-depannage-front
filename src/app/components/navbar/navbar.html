@@ -1,0 +1,23 @@
+<nav class="navbar" [style.border-bottom]="'2px solid ' + dataService.homeData()?.primary_color">
+    <div class="logo-group">
+        @if (dataService.homeData(); as home) {
+        <span class="site-name">{{ home.site_name }}</span>
+        <span class="tagline">{{ home.tagline }}</span>
+        } @else {
+        <span></span>
+        }
+    </div>
+
+    <ul class="nav-links">
+        <li><a routerLink="/services" routerLinkActive="active">Services</a></li>
+        <li><a routerLink="/softwares" routerLinkActive="active">Logiciels</a></li>
+        <li><a routerLink="/hardwares" routerLinkActive="active">Matériels</a></li>
+        <li><a routerLink="/contact" routerLinkActive="active">Contact</a></li>
+        <li><a routerLink="/about" routerLinkActive="active">A propos</a></li>
+    </ul>
+    @if (dataService.homeData(); as home){
+        <div class="availability">
+            <span class="dot"></span> {{ home.availability }}
+        </div>
+    }
+</nav>

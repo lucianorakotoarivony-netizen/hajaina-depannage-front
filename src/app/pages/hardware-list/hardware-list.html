@@ -1,0 +1,49 @@
+<div class="hardwares-container">
+  <h2 [style.color]="dataService.homeData()?.primary_color">Matériels disponibles</h2>
+  <div class="hardwares-grid">
+    @if (dataService.hardwareListData().length > 0) {
+      @for (hardware of dataService.hardwareListData(); track hardware.id) {
+        <div class="hardware-card">
+          @if (hardware.image) {
+            <div class="card-bg-image" [style.background-image]="'url(' + hardware.image + ')'"></div>
+          }
+          <div class="card-content">
+            <h3>{{ hardware.name }} {{ hardware.icon || "🖥️ " }}</h3>
+            <p>Description du matériel : {{ hardware.description }}</p>
+            <p>Garantie : {{ hardware.warranty }}</p>
+            <div class="card-footer">
+              <div class="price-tag" [style.background-color]="dataService.homeData()?.primary_color">
+                <span>{{ hardware.price | ariary }}</span>
+              </div>
+              <a [routerLink]="['/hardwares', hardware.id]" class="details-btn">
+                Voir détail
+              </a>
+            </div>
+          </div>
+        </div>
+      }
+    } @else if (dataService.errorStatus()) {
+      <div class="error-wrapper-full">
+        <div class="error-container">
+          <div class="error-icon">⚠️</div>
+          <h2>Matériels indisponible</h2>
+          <p>Impossible de charger la liste des matériels.</p>
+          <button (click)="dataService.loadHardwareListData()" class="retry-btn">Réessayer</button>
+        </div>
+      </div>
+    }@else {
+      @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+        <div class="hardware-card skeleton">
+          <div class="skeleton-header">
+            <div class="skeleton-title"></div>
+            <div class="skeleton-price"></div>
+          </div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line short"></div>
+          <div class="skeleton-footer"></div>
+        </div>
+      }
+    }
+  </div>
+</div>

@@ -1,0 +1,51 @@
+<div class="softwares-container">
+  <h2 [style.color]="dataService.homeData()?.primary_color">Logiciels disponibles</h2>
+  <div class="softwares-grid">
+    @if (dataService.softwareListData().length > 0) {
+      @for (software of dataService.softwareListData(); track software.id) {
+        <div class="software-card">
+          @if (software.image) {
+            <div class="card-bg-image" [style.background-image]="'url(' + software.image + ')'"></div>
+          }
+          <div class="card-content">
+            <h3>{{ software.name }} {{ software.icon || "💽 " }}</h3>
+            <p>Description du logiciel : {{ software.description }}</p>
+            <p>Version : {{ software.version }}</p>
+            <div class="card-footer">
+              <div class="price-tag" [style.background-color]="dataService.homeData()?.primary_color">
+                <span>{{ software.price | ariary }}</span>
+              </div>
+              <a [routerLink]="['/softwares', software.id]" class="details-btn">
+                Voir détail
+              </a>
+            </div>
+          </div>
+        </div>
+      }
+    } @else if (dataService.errorStatus()) {
+      <div class="error-wrapper-full">
+        <div class="error-container">
+          <div class="error-icon">⚠️</div>
+          <h2>Service indisponible</h2>
+          <p>Impossible de charger la liste des logiciels.</p>
+          <button (click)="dataService.loadSoftwareListData()" class="retry-btn">Réessayer</button>
+        </div>
+      </div>
+    } @else {
+      @for (i of [1,2,3,4,5,6]; track i) {
+        <div class="software-card skeleton">
+          <div class="card-content">
+            <div class="skeleton-title"></div>
+            <div class="skeleton-text"></div>
+            <div class="skeleton-text"></div>
+            <div class="skeleton-text short"></div>
+            <div class="card-footer">
+              <div class="skeleton-price"></div>
+              <div class="skeleton-btn"></div>
+            </div>
+          </div>
+        </div>
+      }
+    }
+  </div>
+</div>
